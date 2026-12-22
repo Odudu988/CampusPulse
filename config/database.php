@@ -2,64 +2,54 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/env.php';
+
 /**
  * CampusPulse Database Connection
  *
- * Loads database settings from the private .env file.
- * Returns a PDO connection.
+ * Returns a reusable PDO connection.
  */
 
-$rootDirectory = dirname(__DIR__);
-$envFile = $rootDirectory . '/.env';
+function campuspulse_database(): PDO
+{
+    static $pdo = null;
 
-if (!file_exists($envFile)) {
-    throw new RuntimeException(
-        'Database configuration file (.env) was not found.'
-    );
-}
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
 
-// Load environment configuration.
-$env = parse_ini_file(
-    $envFile,
-    false,
-    INI_SCANNER_RAW
-);
+    if (!extension_loaded('pdo_mysql')) {
+        throw new RuntimeException(
+            'PDO MySQL extension is not enabled.'
+        );
+    }
 
-if ($env === false) {
-    throw new RuntimeException(
-        'Unable to read database configuration.'
-    );
-}
+    $host = campuspulse_config('DB_HOST', '127.0.0.1');
+    $port = campuspulse_config('DB_PORT', '3306');
+    $name = campuspulse_config('DB_NAME', 'campuspulse');
+    $user = campuspulse_config('DB_USER', 'root');
+    $password = campuspulse_config('DB_PASSWORD', '');
 
-// Read configuration values.
-$host = getenv('DB_HOST') ?: ($env['DB_HOST'] ?? '127.0.0.1');
-$port = getenv('DB_PORT') ?: ($env['DB_PORT'] ?? '3306');
-$name = getenv('DB_NAME') ?: ($env['DB_NAME'] ?? 'campuspulse');
-$user = getenv('DB_USER') ?: ($env['DB_USER'] ?? 'root');
-$password = getenv('DB_PASSWORD') !== false
-    ? getenv('DB_PASSWORD')
-    : ($env['DB_PASSWORD'] ?? '');
+    $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
 
-$dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+    try {
+        $pdo = new PDO($dsn, $user, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
 
-try {
+        return $pdo;
 
-    $pdo = new PDO($dsn, $user, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
+    } catch (PDOException $exception) {
 
-    return $pdo;
+        error_log(
+            'CampusPulse database connection failed: '
+            . $exception->getMessage()
+        );
 
-} catch (PDOException $exception) {
-
-    error_log(
-        'CampusPulse database connection failed: '
-        . $exception->getMessage()
-    );
-
-    throw new RuntimeException(
-        'Unable to connect to the CampusPulse database.'
-    );
+        throw new RuntimeException(
+            'Unable to connect to the CampusPulse database.'
+        );
+    }
 }
