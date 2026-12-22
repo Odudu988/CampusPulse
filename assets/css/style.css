@@ -1,0 +1,534 @@
+/* =========================================
+   CAMPUSPULSE - GLOBAL STYLESHEET
+   ========================================= */
+
+/* 1. CSS VARIABLES */
+
+:root {
+    --primary: #174A85;
+    --primary-dark: #10365F;
+    --secondary: #3986D9;
+    --accent: #E7F1FC;
+
+    --background: #F4F7FB;
+    --surface: #FFFFFF;
+
+    --text-primary: #202B3C;
+    --text-secondary: #64748B;
+    --border: #E2E8F0;
+
+    --success: #16845B;
+    --warning: #D98A16;
+    --danger: #D64545;
+
+    --shadow-sm: 0 2px 8px rgba(20, 45, 75, 0.06);
+    --shadow-md: 0 6px 20px rgba(20, 45, 75, 0.10);
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --transition: 0.25s ease;
+}
+
+/* 2. RESET AND BASE STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul,
+ol {
+    list-style-position: inside;
+}
+
+/* 3. REUSABLE LAYOUT */
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    padding: 32px 0;
+}
+
+.section {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* 4. HEADER AND NAVIGATION */
+
+.site-header {
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-header .container {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.site-logo {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.site-logo:hover {
+    color: var(--secondary);
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.main-navigation a {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+.main-navigation a:hover,
+.main-navigation a[aria-current="page"] {
+    color: var(--primary);
+}
+
+/* 5. FOOTER */
+
+.site-footer {
+    width: 100%;
+    padding: 24px 0;
+    margin-top: auto;
+
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.site-footer p + p {
+    margin-top: 5px;
+}
+
+/* 6. TYPOGRAPHY */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.text-muted {
+    color: var(--text-secondary);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* 7. BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: #D5E7FA;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #FFFFFF;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 8. CARDS */
+
+.card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* 9. FORMS */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(57, 134, 217, 0.14);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* 10. STATUS LABELS */
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.badge-success {
+    background: #E2F5EC;
+    color: var(--success);
+}
+
+.badge-warning {
+    background: #FFF3DB;
+    color: #94600C;
+}
+
+.badge-danger {
+    background: #FCE8E8;
+    color: var(--danger);
+}
+
+.badge-info {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+/* 11. TABLES */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #EDF3FA;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #F8FAFD;
+}
+
+/* 12. ALERT MESSAGES */
+
+.alert {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background: #E2F5EC;
+    color: #116443;
+    border-color: #B7E7CE;
+}
+
+.alert-error {
+    background: #FCE8E8;
+    color: #A52F2F;
+    border-color: #F3C1C1;
+}
+
+.alert-info {
+    background: var(--accent);
+    color: var(--primary);
+    border-color: #C6DCF5;
+}
+
+/* 13. ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    z-index: 1000;
+    padding: 10px 16px;
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .site-header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 0;
+        gap: 12px;
+    }
+
+    .main-navigation {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .main-navigation a {
+        font-size: 0.9rem;
+    }
+
+    .main-content {
+        padding: 24px 0;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 94%;
+    }
+
+    .site-logo {
+        font-size: 1.3rem;
+    }
+
+    .main-navigation {
+        gap: 8px 14px;
+    }
+
+    .main-content {
+        padding: 18px 0;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* 15. DARK MODE FOUNDATION */
+
+[data-theme="dark"] {
+    --background: #111827;
+    --surface: #1F2937;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #AAB6C5;
+    --border: #374151;
+
+    --accent: #243D59;
+    --primary: #69A8EB;
+    --primary-dark: #3986D9;
+    --secondary: #80B8F0;
+}
+
+[data-theme="dark"] th {
+    background: #27364A;
+    color: #B9D9FA;
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background: #263448;
+}
+
+[data-theme="dark"] .badge-success {
+    background: #164A36;
+    color: #9AE6C1;
+}
+
+[data-theme="dark"] .badge-warning {
+    background: #59431C;
+    color: #F8D58A;
+}
+
+[data-theme="dark"] .badge-danger {
+    background: #572C32;
+    color: #FFB4B4;
+}
