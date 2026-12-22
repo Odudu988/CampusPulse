@@ -1,0 +1,431 @@
+/* =========================================
+   CAMPUSPULSE - DASHBOARD STYLES
+   ========================================= */
+
+/* 1. DASHBOARD LAYOUT */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: calc(100vh - 72px);
+}
+
+.dashboard-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+}
+
+.dashboard-main {
+    min-width: 0;
+    padding: 28px;
+}
+
+/* 2. SIDEBAR */
+
+.sidebar-heading {
+    margin: 0 12px 18px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.sidebar-nav a:hover {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.sidebar-nav a.active {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.sidebar-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+/* 3. DASHBOARD TOPBAR */
+
+.dashboard-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-topbar h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* 4. WELCOME BANNER */
+
+.welcome-banner {
+    padding: 28px;
+    margin-bottom: 28px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color: #FFFFFF;
+}
+
+.welcome-banner h2 {
+    color: #FFFFFF;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #FFFFFF;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* 5. STATISTICS GRID */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stat-card-value {
+    display: block;
+    margin-top: 8px;
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.stat-card-note {
+    display: block;
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* 6. DASHBOARD CONTENT GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.dashboard-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.panel-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* 7. ANNOUNCEMENTS */
+
+.announcement-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.announcement-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.announcement-item:first-child {
+    padding-top: 0;
+}
+
+.announcement-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.announcement-item h3 {
+    margin: 8px 0 5px;
+    font-size: 1rem;
+}
+
+.announcement-item p {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.announcement-meta {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* 8. RECENT ACTIVITY */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-item {
+    display: flex;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+    border-bottom: 0;
+}
+
+.activity-indicator {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--secondary);
+}
+
+.activity-item p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.activity-time {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* 9. QUICK ACTIONS */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--primary);
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.quick-action:hover {
+    background: var(--accent);
+    border-color: var(--secondary);
+}
+
+/* 10. MOBILE BOTTOM NAVIGATION */
+
+.mobile-bottom-nav {
+    display: none;
+}
+
+/* 11. RESPONSIVE TABLET LAYOUT */
+
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .dashboard-main {
+        padding: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 12. RESPONSIVE MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        display: block;
+        min-height: auto;
+    }
+
+    .dashboard-sidebar {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 20px 4% 100px;
+    }
+
+    .dashboard-topbar {
+        align-items: flex-start;
+    }
+
+    .dashboard-topbar h1 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-banner {
+        padding: 22px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.4rem;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card-value {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-panel {
+        padding: 18px;
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        padding: 10px 5px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -3px 12px rgba(20, 45, 75, 0.08);
+    }
+
+    .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        min-width: 52px;
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .mobile-bottom-nav a.active {
+        color: var(--primary);
+    }
+}
+
+/* 13. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-topbar {
+        flex-direction: column;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
