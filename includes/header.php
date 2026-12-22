@@ -35,6 +35,9 @@ $navigation = [
     </title>
 
     <link rel="stylesheet" href="<?= campuspulse_escape(campuspulse_url('assets/css/style.css')) ?>">
+    <?php if (!empty($isDashboard)): ?>
+    <link rel="stylesheet" href="<?= campuspulse_escape(campuspulse_url('assets/css/dashboard.css')) ?>">
+<?php endif; ?>
 </head>
 <body>
 
