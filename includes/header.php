@@ -18,7 +18,7 @@ $navigation = [
     ],
     'help' => [
         'label' => 'Help Centre',
-        'url' => 'pages/help-centre.php',
+        'url' => 'pages/help.php',
     ],
 ];
 
