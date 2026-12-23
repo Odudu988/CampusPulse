@@ -74,7 +74,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
                 Course Materials
             </a>
 
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/help-centre.php')) ?>">
+            <a href="<?= campuspulse_escape(campuspulse_url('pages/help.php')) ?>">
                 Help Centre
             </a>
 
