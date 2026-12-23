@@ -969,3 +969,140 @@
         padding: 35px 12px;
     }
 }
+
+/* =================================
+   CAMPUS EVENTS
+================================= */
+
+.events-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.events-welcome {
+    background: linear-gradient(120deg, #174A85, #3986D9);
+    border-radius: 14px;
+    padding: 32px;
+    color: #ffffff;
+}
+
+.events-welcome-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+.events-welcome h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.events-welcome p {
+    max-width: 580px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.events-section {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.events-section-heading {
+    margin-bottom: 18px;
+}
+
+.events-section-heading h2 {
+    color: #202b3c;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.events-section-heading p {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.events-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 5px 0 20px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.event-category {
+    background: #eef4fb;
+    color: #174A85;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.events-empty {
+    text-align: center;
+    padding: 48px 16px;
+}
+
+.events-empty-icon {
+    color: #3986D9;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.events-empty h3,
+.events-small-empty h3 {
+    color: #202b3c;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.events-empty p,
+.events-small-empty p {
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.events-lower-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.events-small-empty {
+    text-align: center;
+    padding: 30px 12px;
+}
+
+@media (max-width: 768px) {
+    .events-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events-welcome {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .events-welcome h2 {
+        font-size: 1.25rem;
+    }
+
+    .events-section {
+        padding: 18px;
+    }
+
+    .events-categories {
+        gap: 8px;
+    }
+}
