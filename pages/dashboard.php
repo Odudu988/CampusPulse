@@ -270,32 +270,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
 
 </div>
 
-
-<!-- Mobile Bottom Navigation -->
-<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/dashboard.php')) ?>"
-       class="active" aria-current="page">
-        <span>Home</span>
-    </a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/announcements.php')) ?>">
-        <span>News</span>
-    </a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/assignments.php')) ?>">
-        <span>Tasks</span>
-    </a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/calendar.php')) ?>">
-        <span>Calendar</span>
-    </a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/profile.php')) ?>">
-        <span>Profile</span>
-    </a>
-
-</nav>
+<?php require dirname(__DIR__) . '/includes/mobile-nav.php'; ?>
 
 
 <?php require_once dirname(__DIR__) . '/includes/footer.php'; ?>
