@@ -36,7 +36,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
 
             <a href="<?= campuspulse_escape(campuspulse_url('pages/events.php')) ?>">Events</a>
 
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/resources.php')) ?>">Course Materials</a>
+            <a href="<?= campuspulse_escape(campuspulse_url('pages/materials.php')) ?>">Course Materials</a>
 
             <a href="<?= campuspulse_escape(campuspulse_url('pages/help-centre.php')) ?>">Help Centre</a>
 
