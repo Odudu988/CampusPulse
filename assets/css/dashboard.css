@@ -782,3 +782,190 @@
         max-width: none;
     }
 }
+
+/* =================================
+   ACADEMIC CALENDAR
+================================= */
+
+.calendar-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.dashboard-eyebrow {
+    color: #3986D9;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.calendar-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.calendar-info-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.calendar-info-label {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.calendar-info-card h2 {
+    color: #202b3c;
+    font-size: 1.15rem;
+    margin: 10px 0 6px;
+}
+
+.calendar-info-card p {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.calendar-section {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.calendar-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.calendar-section-heading h2 {
+    color: #202b3c;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.calendar-section-heading p {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    padding: 16px 0;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #475569;
+    font-size: 0.8rem;
+}
+
+.calendar-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.calendar-dot.resumption {
+    background: #3986D9;
+}
+
+.calendar-dot.registration {
+    background: #16a085;
+}
+
+.calendar-dot.examination {
+    background: #e67e22;
+}
+
+.calendar-dot.holiday {
+    background: #8e6ccf;
+}
+
+.calendar-dot.deadline {
+    background: #d9534f;
+}
+
+.calendar-dot.event {
+    background: #d4a017;
+}
+
+.calendar-empty {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.calendar-empty-icon {
+    color: #3986D9;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.calendar-empty h3 {
+    color: #202b3c;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.calendar-empty p {
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.calendar-lower-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.calendar-empty.compact {
+    padding: 30px 12px;
+}
+
+/* Responsive calendar layout */
+
+@media (max-width: 768px) {
+    .calendar-information,
+    .calendar-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-section {
+        padding: 18px;
+    }
+
+    .calendar-legend {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-page {
+        gap: 16px;
+    }
+
+    .calendar-info-card {
+        padding: 18px;
+    }
+
+    .calendar-empty {
+        padding: 35px 12px;
+    }
+}
