@@ -114,8 +114,6 @@ require_once dirname(__DIR__) . '/includes/header.php';
 
 </div>
 
-
 <?php require dirname(__DIR__) . '/includes/mobile-nav.php'; ?>
-
 
 <?php require_once dirname(__DIR__) . '/includes/footer.php'; ?>
