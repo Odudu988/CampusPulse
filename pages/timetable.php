@@ -16,38 +16,8 @@ require_once dirname(__DIR__) . '/includes/header.php';
 
 <div class="dashboard-layout">
 
-    <!-- Desktop Sidebar -->
-    <aside class="dashboard-sidebar">
-
-        <p class="sidebar-heading">Student Menu</p>
-
-        <nav class="sidebar-nav" aria-label="Student navigation">
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/dashboard.php')) ?>">Dashboard</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/announcements.php')) ?>">Announcements</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/assignments.php')) ?>">Assignments</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/timetable.php')) ?>"
-               class="active" aria-current="page">Timetable</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/calendar.php')) ?>">Calendar</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/events.php')) ?>">Events</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/materials.php')) ?>">Course Materials</a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/help.php')) ?>">Help Centre</a>
-
-            <hr class="sidebar-divider">
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/profile.php')) ?>">My Profile</a>
-
-        </nav>
-
-    </aside>
-
+    
+<?php require dirname(__DIR__) . '/includes/sidebar.php'; ?>
 
     <!-- Main Content -->
     <section class="dashboard-main">
@@ -145,21 +115,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
 </div>
 
 
-<!-- Mobile Navigation -->
-<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/dashboard.php')) ?>">Home</a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/announcements.php')) ?>">News</a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/assignments.php')) ?>">Tasks</a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/calendar.php')) ?>"
-       class="active" aria-current="page">Calendar</a>
-
-    <a href="<?= campuspulse_escape(campuspulse_url('pages/profile.php')) ?>">Profile</a>
-
-</nav>
+<?php require dirname(__DIR__) . '/includes/mobile-nav.php'; ?>
 
 
 <?php require_once dirname(__DIR__) . '/includes/footer.php'; ?>
