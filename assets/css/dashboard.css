@@ -855,7 +855,7 @@
 }
 
 .dashboard-eyebrow {
-    color: #3986D9;
+    color: var(--primary);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 1px;
@@ -869,19 +869,19 @@
 }
 
 .calendar-info-card {
-    background: #ffffff;
-    border: 1px solid #e5eaf1;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 22px;
 }
 
 .calendar-info-label {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 0.85rem;
 }
 
 .calendar-info-card h2 {
-    color: #202b3c;
+    color: var(--text-primary);
     font-size: 1.15rem;
     margin: 10px 0 6px;
 }
@@ -922,15 +922,15 @@
     flex-wrap: wrap;
     gap: 14px 20px;
     padding: 16px 0;
-    border-top: 1px solid #edf0f5;
-    border-bottom: 1px solid #edf0f5;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .calendar-legend span {
     display: flex;
     align-items: center;
     gap: 7px;
-    color: #475569;
+    color: var(--text-secondary);
     font-size: 0.8rem;
 }
 
