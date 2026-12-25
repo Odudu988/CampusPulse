@@ -412,6 +412,67 @@
     .mobile-bottom-nav a.active {
         color: var(--primary);
     }
+
+    /* Mobile More menu */
+
+    .mobile-more {
+        position: relative;
+    }
+
+    .mobile-more summary {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-width: 52px;
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .mobile-more summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-more[open] summary {
+        color: var(--primary);
+    }
+
+    .mobile-more-menu {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 12px);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: max-content;
+        min-width: 190px;
+        max-width: 85vw;
+        padding: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-more-menu a {
+        display: block;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .mobile-more-menu a:hover,
+    .mobile-more-menu a.active {
+        background: var(--accent);
+        color: var(--primary);
+    }
 }
 
 /* 13. SMALL MOBILE SCREENS */
