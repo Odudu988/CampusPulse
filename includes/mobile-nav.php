@@ -23,6 +23,37 @@ $mobileLinks = [
     ],
 ];
 
+$moreLinks = [
+    'timetable' => [
+        'label' => 'Timetable',
+        'url' => 'pages/timetable.php',
+    ],
+    'events' => [
+        'label' => 'Events',
+        'url' => 'pages/events.php',
+    ],
+    'materials' => [
+        'label' => 'Course Materials',
+        'url' => 'pages/materials.php',
+    ],
+    'notifications' => [
+        'label' => 'Notifications',
+        'url' => 'pages/notifications.php',
+    ],
+    'help' => [
+        'label' => 'Help Centre',
+        'url' => 'pages/help.php',
+    ],
+    'profile' => [
+        'label' => 'Profile',
+        'url' => 'pages/profile.php',
+    ],
+    'settings' => [
+        'label' => 'Settings',
+        'url' => 'pages/settings.php',
+    ],
+];
+
 ?>
 
 <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
@@ -39,31 +70,26 @@ $mobileLinks = [
 
     <?php endforeach; ?>
 
-    <details class="mobile-more">
+    <details
+        class="mobile-more"
+        <?= isset($moreLinks[$activePage]) ? 'open' : '' ?>
+    >
 
         <summary>More</summary>
 
         <div class="mobile-more-menu">
 
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/timetable.php')) ?>">
-                Timetable
-            </a>
+            <?php foreach ($moreLinks as $key => $item): ?>
 
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/events.php')) ?>">
-                Events
-            </a>
+                <a
+                    href="<?= campuspulse_escape(campuspulse_url($item['url'])) ?>"
+                    class="<?= $activePage === $key ? 'active' : '' ?>"
+                    <?= $activePage === $key ? 'aria-current="page"' : '' ?>
+                >
+                    <?= campuspulse_escape($item['label']) ?>
+                </a>
 
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/materials.php')) ?>">
-                Course Materials
-            </a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/help.php')) ?>">
-                Help Centre
-            </a>
-
-            <a href="<?= campuspulse_escape(campuspulse_url('pages/profile.php')) ?>">
-                Profile
-            </a>
+            <?php endforeach; ?>
 
         </div>
 
