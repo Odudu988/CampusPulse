@@ -14,7 +14,14 @@ require_once dirname(__DIR__) . '/includes/header.php';
 
 ?>
 
-<section class="dashboard-page help-page">
+
+<div class="dashboard-layout">
+
+    <?php require dirname(__DIR__) . '/includes/sidebar.php'; ?>
+
+    <section class="dashboard-main">
+
+        <section class="dashboard-page help-page">
 
     <div class="dashboard-heading">
         <div>
@@ -150,6 +157,13 @@ require_once dirname(__DIR__) . '/includes/header.php';
         </button>
     </section>
 
-</section>
+
+        </section>
+
+    </section>
+
+</div>
+
+<?php require dirname(__DIR__) . '/includes/mobile-nav.php'; ?>
 
 <?php require_once dirname(__DIR__) . '/includes/footer.php'; ?>
