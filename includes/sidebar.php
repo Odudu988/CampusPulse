@@ -33,6 +33,10 @@ $sidebarLinks = [
         'label' => 'Course Materials',
         'url' => 'pages/materials.php',
     ],
+    'notifications' => [
+        'label' => 'Notifications',
+        'url' => 'pages/notifications.php',
+    ],
     'help' => [
         'label' => 'Help Centre',
         'url' => 'pages/help.php',
@@ -40,6 +44,10 @@ $sidebarLinks = [
     'profile' => [
         'label' => 'My Profile',
         'url' => 'pages/profile.php',
+    ],
+    'settings' => [
+        'label' => 'Settings',
+        'url' => 'pages/settings.php',
     ],
 ];
 
